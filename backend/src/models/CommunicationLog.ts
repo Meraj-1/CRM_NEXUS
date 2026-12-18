@@ -1,7 +1,7 @@
-import mongoose, { Document, Schema } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 import { CommunicationChannel, CommunicationDirection, EntityType } from '../constants';
 
-export interface ICommunicationLog extends Document {
+export interface ICommunicationLog {
   organizationId: mongoose.Types.ObjectId;
   channel: CommunicationChannel;
   direction: CommunicationDirection;

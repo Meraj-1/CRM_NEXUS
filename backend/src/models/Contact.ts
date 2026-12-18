@@ -1,7 +1,7 @@
-import mongoose, { Document, Schema } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 import { LeadSource } from '../constants';
 
-export interface IContact extends Document {
+export interface IContact {
   organizationId: mongoose.Types.ObjectId;
   name: string;
   email: string;

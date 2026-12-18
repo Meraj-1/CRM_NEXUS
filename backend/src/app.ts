@@ -23,7 +23,12 @@ export const createApp = (): Application => {
   // CORS Configuration
   app.use(
     cors({
-      origin: [ENV.CLIENT_URL, 'http://localhost:3000', 'http://127.0.0.1:3000'],
+      origin: [
+        ENV.CLIENT_URL,
+        'https://crm-psi-steel.vercel.app',
+        'http://localhost:3000',
+        'http://127.0.0.1:3000'
+      ],
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       allowedHeaders: ['Content-Type', 'Authorization']
@@ -36,6 +41,21 @@ export const createApp = (): Application => {
   app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
   app.use('/api/v1', async (req, res, next) => {
+    const missingConfig: string[] = [];
+    if (!ENV.MONGODB_URI) missingConfig.push('MONGODB_URI');
+    if (ENV.JWT_SECRET.length < 32) missingConfig.push('JWT_SECRET (must be at least 32 characters)');
+    if (ENV.JWT_REFRESH_SECRET.length < 32) {
+      missingConfig.push('JWT_REFRESH_SECRET (must be at least 32 characters)');
+    }
+
+    if (missingConfig.length) {
+      console.error('[Config] Missing required production environment variables:', missingConfig.join(', '));
+      return res.status(503).json({
+        success: false,
+        message: 'Service is not fully configured'
+      });
+    }
+
     try {
       await connectDB();
       next();

@@ -4,7 +4,7 @@ import { Task } from '../models/Task';
 import { Activity } from '../models/Activity';
 import { User } from '../models/User';
 import { emailService } from './email.service';
-import { TriggerType, ActionType, Priority, TaskStatus, EntityType, ActivityType } from '../constants';
+import { TriggerType, ActionType, Priority, TaskStatus, EntityType, ActivityType, UserRole } from '../constants';
 
 interface TriggerContext {
   organizationId: mongoose.Types.ObjectId | string;
@@ -130,7 +130,7 @@ export class AutomationEngine {
         // Find managers and admins
         const teamMembers = await User.find({
           organizationId: context.organizationId,
-          role: { $in: ['OWNER', 'ADMIN', 'MANAGER'] }
+          role: { $in: [UserRole.OWNER, UserRole.ADMIN, UserRole.MANAGER] }
         });
 
         for (const member of teamMembers) {

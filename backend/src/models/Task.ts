@@ -1,7 +1,7 @@
-import mongoose, { Document, Schema } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 import { Priority, TaskStatus, EntityType } from '../constants';
 
-export interface ITask extends Document {
+export interface ITask {
   organizationId: mongoose.Types.ObjectId;
   title: string;
   description?: string;

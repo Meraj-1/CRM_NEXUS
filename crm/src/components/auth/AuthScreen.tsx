@@ -68,7 +68,7 @@ export function AuthScreen() {
             </label>
             <label className="block text-sm font-medium">
               Password
-              <input required minLength={isRegistering ? 6 : 1} type="password" value={password} onChange={event => setPassword(event.target.value)} className="mt-1.5 w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-primary" autoComplete={isRegistering ? "new-password" : "current-password"} />
+              <input required minLength={isRegistering ? 12 : 1} type="password" value={password} onChange={event => setPassword(event.target.value)} className="mt-1.5 w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-primary" autoComplete={isRegistering ? "new-password" : "current-password"} />
             </label>
             {isRegistering && (
               <label className="block text-sm font-medium">

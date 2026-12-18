@@ -1,7 +1,7 @@
-import mongoose, { Document, Schema } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 import { Priority } from '../constants';
 
-export interface IDeal extends Document {
+export interface IDeal {
   organizationId: mongoose.Types.ObjectId;
   pipelineId: mongoose.Types.ObjectId;
   stageId: string;

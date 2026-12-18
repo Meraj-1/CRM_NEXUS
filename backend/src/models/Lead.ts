@@ -1,7 +1,7 @@
-import mongoose, { Document, Schema } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 import { LeadStatus, LeadSource, Priority } from '../constants';
 
-export interface ILead extends Document {
+export interface ILead {
   organizationId: mongoose.Types.ObjectId;
   name: string;
   email: string;

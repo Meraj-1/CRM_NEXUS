@@ -1,8 +1,8 @@
-import nodemailer from 'nodemailer';
+import { createTransport, type Transporter } from 'nodemailer';
 import { ENV } from '../config/env';
 
 class EmailService {
-  private transporter: nodemailer.Transporter | null = null;
+  private transporter: Transporter | null = null;
 
   constructor() {
     this.initTransporter();
@@ -11,7 +11,7 @@ class EmailService {
   private initTransporter() {
     try {
       if (ENV.SMTP_USER && ENV.SMTP_PASS) {
-        this.transporter = nodemailer.createTransport({
+        this.transporter = createTransport({
           host: ENV.SMTP_HOST,
           port: ENV.SMTP_PORT,
           auth: {

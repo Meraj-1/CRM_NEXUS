@@ -1,7 +1,7 @@
-import mongoose, { Document, Schema } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 import { TriggerType, ActionType } from '../constants';
 
-export interface IAutomationRule extends Document {
+export interface IAutomationRule {
   organizationId: mongoose.Types.ObjectId;
   name: string;
   description: string;

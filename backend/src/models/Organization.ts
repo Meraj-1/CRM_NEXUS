@@ -1,7 +1,7 @@
-import mongoose, { Document, Schema } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 import { PlanTier } from '../constants';
 
-export interface IOrganization extends Document {
+export interface IOrganization {
   name: string;
   slug: string;
   logo?: string;

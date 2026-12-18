@@ -16,7 +16,7 @@ export const createLeadSchema = {
     tags: z.array(z.string()).optional().default([]),
     notes: z.string().optional().default(''),
     score: z.number().min(0).max(100).optional().default(50),
-    customFields: z.record(z.any()).optional()
+    customFields: z.record(z.string(), z.any()).optional()
   })
 };
 
@@ -35,7 +35,7 @@ export const updateLeadSchema = {
     tags: z.array(z.string()).optional(),
     notes: z.string().optional(),
     score: z.number().min(0).max(100).optional(),
-    customFields: z.record(z.any()).optional()
+    customFields: z.record(z.string(), z.any()).optional()
   })
 };
 

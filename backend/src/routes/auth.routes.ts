@@ -15,7 +15,7 @@ const router = Router();
 
 router.post('/register', authRateLimiter, validateRequest(registerSchema), AuthController.register);
 router.post('/login', authRateLimiter, validateRequest(loginSchema), AuthController.login);
-router.post('/refresh-token', validateRequest(refreshTokenSchema), AuthController.refreshToken);
+router.post('/refresh-token', authRateLimiter, validateRequest(refreshTokenSchema), AuthController.refreshToken);
 router.get('/me', authenticate, AuthController.getMe);
 router.patch('/profile', authenticate, validateRequest(updateProfileSchema), AuthController.updateProfile);
 router.post('/change-password', authenticate, validateRequest(changePasswordSchema), AuthController.changePassword);

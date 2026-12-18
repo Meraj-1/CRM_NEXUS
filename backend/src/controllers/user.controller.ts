@@ -18,8 +18,16 @@ export class UserController {
 
   public static async inviteUser(req: AuthenticatedRequest, res: Response, next: NextFunction) {
     try {
-      const { name, email, password = 'Password@123', role = UserRole.SALES_REP, phone } = req.body;
+      const { name, email, password, role = UserRole.SALES_REP, phone } = req.body;
       const orgId = req.user!.organizationId;
+      const actorRole = req.user!.role as UserRole;
+
+      if (actorRole === UserRole.MANAGER && role !== UserRole.SALES_REP) {
+        return next(new AppError('Managers can only invite sales representatives', 403));
+      }
+      if (role === UserRole.OWNER && actorRole !== UserRole.OWNER) {
+        return next(new AppError('Only an owner can grant the owner role', 403));
+      }
 
       // Check Plan Limit
       const [org, currentCount] = await Promise.all([
@@ -61,6 +69,17 @@ export class UserController {
     try {
       const { id } = req.params;
       const { name, role, phone, isActive } = req.body;
+      const actorRole = req.user!.role as UserRole;
+
+      if ((role !== undefined || isActive !== undefined) && actorRole === UserRole.MANAGER) {
+        return next(new AppError('Managers cannot change team member roles or account status', 403));
+      }
+      if (role === UserRole.OWNER && actorRole !== UserRole.OWNER) {
+        return next(new AppError('Only an owner can grant the owner role', 403));
+      }
+      if (id === req.user!.userId && (role !== undefined || isActive !== undefined)) {
+        return next(new AppError('You cannot change your own role or account status', 400));
+      }
 
       const user = await User.findOneAndUpdate(
         { _id: id, organizationId: req.user!.organizationId },

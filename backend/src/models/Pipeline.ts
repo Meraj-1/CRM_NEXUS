@@ -1,4 +1,4 @@
-import mongoose, { Document, Schema } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 
 export interface IDealStage {
   id: string;
@@ -8,7 +8,7 @@ export interface IDealStage {
   probability: number;
 }
 
-export interface IPipeline extends Document {
+export interface IPipeline {
   organizationId: mongoose.Types.ObjectId;
   name: string;
   isDefault: boolean;

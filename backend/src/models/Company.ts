@@ -1,6 +1,6 @@
-import mongoose, { Document, Schema } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 
-export interface ICompany extends Document {
+export interface ICompany {
   organizationId: mongoose.Types.ObjectId;
   name: string;
   industry: string;

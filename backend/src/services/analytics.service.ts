@@ -4,7 +4,7 @@ import { Deal } from '../models/Deal';
 import { Task } from '../models/Task';
 import { Pipeline } from '../models/Pipeline';
 import { User } from '../models/User';
-import { LeadStatus } from '../constants';
+import { LeadStatus, TaskStatus } from '../constants';
 
 export class AnalyticsService {
   public static async getDashboardMetrics(organizationId: string) {
@@ -26,7 +26,7 @@ export class AnalyticsService {
       Lead.countDocuments({ organizationId: orgId, status: LeadStatus.LOST }),
       Deal.find({ organizationId: orgId }),
       Pipeline.findOne({ organizationId: orgId, isDefault: true }),
-      Task.countDocuments({ organizationId: orgId, status: { $ne: 'COMPLETED' } }),
+      Task.countDocuments({ organizationId: orgId, status: { $ne: TaskStatus.COMPLETED } }),
       User.find({ organizationId: orgId }).select('name email role avatar')
     ]);
 

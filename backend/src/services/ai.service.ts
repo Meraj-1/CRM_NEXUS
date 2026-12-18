@@ -7,6 +7,7 @@ import { Deal } from '../models/Deal';
 import { Contact } from '../models/Contact';
 import { Task } from '../models/Task';
 import { Activity } from '../models/Activity';
+import { EntityType } from '../constants';
 import mongoose from 'mongoose';
 
 type AIUser = { userId: string; organizationId: string; name?: string; role: string };
@@ -86,7 +87,7 @@ export class AIService {
     if (!lead) throw new AppError('Lead not found', 404);
     const recentActivities = await Activity.find({
       organizationId: user.organizationId,
-      entityType: 'LEAD',
+      entityType: EntityType.LEAD,
       entityId: lead._id
     }).sort({ createdAt: -1 }).limit(20).lean();
 
@@ -107,7 +108,8 @@ export class AIService {
       if (days > 14) { score -= 15; negative.push(`No contact for ${days} days`); }
     }
     score = Math.max(0, Math.min(100, score));
-    const category = score >= 80 ? 'HOT' : score >= 60 ? 'WARM' : score >= 40 ? 'POTENTIAL' : 'COLD';
+    const category: 'HOT' | 'WARM' | 'POTENTIAL' | 'COLD' =
+      score >= 80 ? 'HOT' : score >= 60 ? 'WARM' : score >= 40 ? 'POTENTIAL' : 'COLD';
 
     const leadContext = JSON.stringify({ lead: lead.toObject(), recentActivities });
     const explanation = await this.complete(

@@ -1,7 +1,7 @@
-import mongoose, { Document, Schema } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 import { ActivityType, EntityType } from '../constants';
 
-export interface IActivity extends Document {
+export interface IActivity {
   organizationId: mongoose.Types.ObjectId;
   type: ActivityType;
   title: string;

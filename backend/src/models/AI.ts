@@ -1,6 +1,6 @@
-import mongoose, { Document, Schema } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 
-export interface IAIConversation extends Document {
+export interface IAIConversation {
   organizationId: mongoose.Types.ObjectId;
   userId: mongoose.Types.ObjectId;
   title: string;
@@ -21,7 +21,7 @@ const aiConversationSchema = new Schema<IAIConversation>({
 }, { timestamps: true });
 aiConversationSchema.index({ organizationId: 1, userId: 1, updatedAt: -1 });
 
-export interface IAILeadScore extends Document {
+export interface IAILeadScore {
   organizationId: mongoose.Types.ObjectId;
   leadId: mongoose.Types.ObjectId;
   score: number;
@@ -47,7 +47,7 @@ const aiLeadScoreSchema = new Schema<IAILeadScore>({
 }, { timestamps: { createdAt: true, updatedAt: false } });
 aiLeadScoreSchema.index({ organizationId: 1, leadId: 1, createdAt: -1 });
 
-export interface IAISentiment extends Document {
+export interface IAISentiment {
   organizationId: mongoose.Types.ObjectId;
   entityType: 'LEAD' | 'DEAL' | 'CONTACT' | 'COMPANY';
   entityId: mongoose.Types.ObjectId;
@@ -75,7 +75,7 @@ const aiSentimentSchema = new Schema<IAISentiment>({
 }, { timestamps: { createdAt: true, updatedAt: false } });
 aiSentimentSchema.index({ organizationId: 1, entityId: 1, createdAt: -1 });
 
-export interface IAIUsageLog extends Document {
+export interface IAIUsageLog {
   organizationId: mongoose.Types.ObjectId;
   userId: mongoose.Types.ObjectId;
   feature: string;
