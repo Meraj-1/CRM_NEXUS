@@ -1,4 +1,4 @@
-import { createApp } from './app';
+import { app } from './app';
 import { connectDB, disconnectDB } from './config/db';
 import { ENV } from './config/env';
 import { SchedulerService } from './services/scheduler.service';
@@ -11,10 +11,7 @@ const startServer = async () => {
     // 2. Initialize Background Scheduler & Cron Jobs
     SchedulerService.initCronJobs();
 
-    // 3. Create Express App
-    const app = createApp();
-
-    // 4. Listen on Port
+    // 3. Listen on Port
     const server = app.listen(ENV.PORT, () => {
       console.log('====================================================');
       console.log(`🚀 Nexus CRM Enterprise Backend Running!`);

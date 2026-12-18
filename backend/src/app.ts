@@ -9,6 +9,7 @@ import { apiRateLimiter } from './middleware/rateLimiter.middleware';
 import { errorHandler } from './middleware/error.middleware';
 import { swaggerSpec } from './docs/swagger';
 import apiRouter from './routes';
+import { connectDB } from './config/db';
 
 export const createApp = (): Application => {
   const app = express();
@@ -33,6 +34,19 @@ export const createApp = (): Application => {
   app.use(compression());
   app.use(express.json({ limit: '10mb' }));
   app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+  app.use('/api/v1', async (req, res, next) => {
+    try {
+      await connectDB();
+      next();
+    } catch (error) {
+      console.error('[MongoDB] API request unavailable because the database connection failed:', error);
+      res.status(503).json({
+        success: false,
+        message: 'Database is temporarily unavailable'
+      });
+    }
+  });
 
   if (ENV.NODE_ENV === 'development') {
     app.use(morgan('dev'));
@@ -65,3 +79,7 @@ export const createApp = (): Application => {
 
   return app;
 };
+
+export const app = createApp();
+
+export default app;
