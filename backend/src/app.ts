@@ -24,14 +24,15 @@ export const createApp = (): Application => {
   app.use(
     cors({
       origin: [
-        ENV.CLIENT_URL,
-        'https://crm-psi-steel.vercel.app',
-        'http://localhost:3000',
-        'http://127.0.0.1:3000'
+        ENV.FRONTEND_URL.replace(/\/$/, ''),
+        ...(ENV.NODE_ENV === 'development'
+          ? ['http://localhost:3000', 'http://127.0.0.1:3000']
+          : [])
       ],
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization']
+      allowedHeaders: ['Content-Type', 'Authorization'],
+      optionsSuccessStatus: 204
     })
   );
 
@@ -90,6 +91,7 @@ export const createApp = (): Application => {
     res.status(200).json({
       success: true,
       service: 'Nexus CRM Backend API',
+      api: '/api/v1',
       documentation: '/api-docs',
       health: '/api/v1/health'
     });

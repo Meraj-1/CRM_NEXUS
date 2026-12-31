@@ -59,7 +59,7 @@ class EmailService {
         <p>Hi <strong>${name}</strong>,</p>
         <p>Your workspace <strong>${orgName}</strong> is ready. You can now manage leads, track deals, streamline contacts, and boost your sales productivity.</p>
         <div style="margin: 25px 0;">
-          <a href="${ENV.CLIENT_URL}" style="background-color: #2563eb; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">Open Dashboard</a>
+          <a href="${ENV.FRONTEND_URL}" style="background-color: #2563eb; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">Open Dashboard</a>
         </div>
         <p style="color: #64748b; font-size: 13px;">If you have any questions, simply reply to this email.</p>
       </div>
@@ -78,7 +78,7 @@ class EmailService {
           <li><strong>Estimated Value:</strong> ${currency} ${value.toLocaleString()}</li>
         </ul>
         <div style="margin: 20px 0;">
-          <a href="${ENV.CLIENT_URL}/leads" style="background-color: #10b981; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">View Lead</a>
+          <a href="${ENV.FRONTEND_URL}/leads" style="background-color: #10b981; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">View Lead</a>
         </div>
       </div>
     `;

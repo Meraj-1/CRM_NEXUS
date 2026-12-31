@@ -15,8 +15,12 @@ const options: swaggerJsdoc.Options = {
     },
     servers: [
       {
+        url: 'https://crm-nexus-mu-two.vercel.app/api/v1',
+        description: 'Production Server'
+      },
+      {
         url: `http://localhost:${ENV.PORT}/api/v1`,
-        description: 'Development Server'
+        description: 'Local Development Server'
       }
     ],
     components: {

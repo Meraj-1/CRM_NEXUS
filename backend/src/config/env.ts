@@ -6,7 +6,11 @@ const NODE_ENV = process.env.NODE_ENV || 'development';
 export const ENV = {
   PORT: parseInt(process.env.PORT || '5000', 10),
   NODE_ENV,
-  CLIENT_URL: process.env.CLIENT_URL || (NODE_ENV === 'production' ? 'https://crm-psi-steel.vercel.app' : 'http://localhost:3000'),
+  FRONTEND_URL: process.env.FRONTEND_URL || (
+    NODE_ENV === 'production'
+      ? 'https://crm-nexusfrontend.vercel.app'
+      : 'http://localhost:3000'
+  ),
   MONGODB_URI: process.env.MONGODB_URI || (NODE_ENV === 'production' ? '' : 'mongodb://127.0.0.1:27017/nexus_crm'),
   JWT_SECRET: process.env.JWT_SECRET || (NODE_ENV === 'production' ? '' : 'super_secret_jwt_key_nexus_crm_enterprise_production_2026'),
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '7d',
