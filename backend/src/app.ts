@@ -86,6 +86,19 @@ export const createApp = (): Application => {
   // Mount API V1
   app.use('/api/v1', apiRouter);
 
+  app.get('/', (_req, res) => {
+    res.status(200).json({
+      success: true,
+      service: 'Nexus CRM Backend API',
+      documentation: '/api-docs',
+      health: '/api/v1/health'
+    });
+  });
+
+  app.get(['/favicon.ico', '/favicon.png'], (_req, res) => {
+    res.status(204).end();
+  });
+
   // 404 Route handler
   app.use('*', (req, res) => {
     res.status(404).json({
