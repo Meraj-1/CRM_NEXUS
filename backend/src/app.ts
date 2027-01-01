@@ -24,7 +24,9 @@ export const createApp = (): Application => {
   app.use(
     cors({
       origin: [
-        ENV.FRONTEND_URL.replace(/\/$/, ''),
+        ...(ENV.NODE_ENV === 'production'
+          ? ['https://crm-nexusfrontend.vercel.app']
+          : [ENV.FRONTEND_URL.replace(/\/$/, '')]),
         ...(ENV.NODE_ENV === 'development'
           ? ['http://localhost:3000', 'http://127.0.0.1:3000']
           : [])
