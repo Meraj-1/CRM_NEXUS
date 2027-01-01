@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { Building2, LoaderCircle, LogIn, UserRoundPlus } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { useCRM } from "@/context/CRMContext";
 
 export function AuthScreen() {
@@ -31,49 +31,95 @@ export function AuthScreen() {
   };
 
   return (
-    <main className="min-h-screen bg-background px-4 py-10 text-foreground sm:px-6">
-      <div className="mx-auto flex min-h-[75vh] max-w-md flex-col justify-center">
-        <div className="mb-7 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-white">
-            <Building2 className="h-5 w-5" />
+    <main className="flex min-h-screen items-center justify-center bg-[#fafafa] px-4 py-10 text-foreground dark:bg-[#101010] sm:px-6">
+      <div className="w-full max-w-[420px]">
+        <header className="mb-9 text-center">
+          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-sm font-bold text-white">
+            N
           </div>
-          <div>
-            <p className="text-lg font-bold">Nexus CRM</p>
-            <p className="text-xs text-slate-500">Secure workspace access</p>
+          <p className="text-sm font-semibold tracking-tight">Nexus CRM</p>
+        </header>
+
+        <section className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-9">
+          <div className="mb-7">
+            <h1 className="text-2xl font-semibold tracking-tight">
+              {isRegistering ? "Create your account" : "Welcome back"}
+            </h1>
+            <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
+              {isRegistering
+                ? "Set up your account and CRM workspace."
+                : "Sign in to continue to your workspace."}
+            </p>
           </div>
-        </div>
 
-        <section className="rounded-lg border border-border bg-card p-6 shadow-card sm:p-8">
-          <h1 className="text-xl font-bold">{isRegistering ? "Create your workspace" : "Sign in to your workspace"}</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            {isRegistering ? "Your account and organization will be stored in your CRM database." : "Use your account credentials to access your CRM data."}
-          </p>
-
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-5">
             {isRegistering && (
               <>
-                <label className="block text-sm font-medium">
-                  Your name
-                  <input required minLength={2} value={name} onChange={event => setName(event.target.value)} className="mt-1.5 w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-primary" autoComplete="name" />
+                <label htmlFor="auth-name" className="block text-sm font-medium">
+                  Full name
+                  <input
+                    id="auth-name"
+                    required
+                    minLength={2}
+                    value={name}
+                    onChange={event => setName(event.target.value)}
+                    className="mt-2 w-full rounded-lg border border-border bg-background px-3.5 py-3 text-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10"
+                    autoComplete="name"
+                  />
                 </label>
-                <label className="block text-sm font-medium">
-                  Organization name
-                  <input required minLength={2} value={organizationName} onChange={event => setOrganizationName(event.target.value)} className="mt-1.5 w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-primary" autoComplete="organization" />
+                <label htmlFor="auth-organization" className="block text-sm font-medium">
+                  Workspace name
+                  <input
+                    id="auth-organization"
+                    required
+                    minLength={2}
+                    value={organizationName}
+                    onChange={event => setOrganizationName(event.target.value)}
+                    className="mt-2 w-full rounded-lg border border-border bg-background px-3.5 py-3 text-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10"
+                    autoComplete="organization"
+                  />
                 </label>
               </>
             )}
-            <label className="block text-sm font-medium">
+            <label htmlFor="auth-email" className="block text-sm font-medium">
               Email
-              <input required type="email" value={email} onChange={event => setEmail(event.target.value)} className="mt-1.5 w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-primary" autoComplete="email" />
+              <input
+                id="auth-email"
+                required
+                type="email"
+                value={email}
+                onChange={event => setEmail(event.target.value)}
+                className="mt-2 w-full rounded-lg border border-border bg-background px-3.5 py-3 text-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10"
+                autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
+              />
             </label>
-            <label className="block text-sm font-medium">
-              Password
-              <input required minLength={isRegistering ? 12 : 1} type="password" value={password} onChange={event => setPassword(event.target.value)} className="mt-1.5 w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-primary" autoComplete={isRegistering ? "new-password" : "current-password"} />
+            <label htmlFor="auth-password" className="block text-sm font-medium">
+              <span className="flex items-center justify-between">
+                <span>Password</span>
+                {isRegistering && <span className="text-xs font-normal text-slate-500">At least 12 characters</span>}
+              </span>
+              <input
+                id="auth-password"
+                required
+                minLength={isRegistering ? 12 : undefined}
+                type="password"
+                value={password}
+                onChange={event => setPassword(event.target.value)}
+                className="mt-2 w-full rounded-lg border border-border bg-background px-3.5 py-3 text-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10"
+                autoComplete={isRegistering ? "new-password" : "current-password"}
+              />
             </label>
             {isRegistering && (
-              <label className="block text-sm font-medium">
-                Currency
-                <select value={currency} onChange={event => setCurrency(event.target.value)} className="mt-1.5 w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-primary">
+              <label htmlFor="auth-currency" className="block text-sm font-medium">
+                Workspace currency
+                <select
+                  id="auth-currency"
+                  value={currency}
+                  onChange={event => setCurrency(event.target.value)}
+                  className="mt-2 w-full rounded-lg border border-border bg-background px-3.5 py-3 text-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10"
+                >
                   <option value="INR">INR - Indian Rupee</option>
                   <option value="USD">USD - US Dollar</option>
                   <option value="EUR">EUR - Euro</option>
@@ -81,21 +127,40 @@ export function AuthScreen() {
               </label>
             )}
 
-            {authError && <p role="alert" className="rounded-md border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-700 dark:text-rose-300">{authError}</p>}
+            {authError && (
+              <p
+                role="alert"
+                className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-3 text-sm text-rose-700 dark:text-rose-300"
+              >
+                {authError}
+              </p>
+            )}
 
-            <button disabled={isSubmitting} className="flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60">
-              {isSubmitting ? <LoaderCircle className="h-4 w-4 animate-spin" /> : isRegistering ? <UserRoundPlus className="h-4 w-4" /> : <LogIn className="h-4 w-4" />}
-              {isSubmitting ? "Connecting..." : isRegistering ? "Create account" : "Sign in"}
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isSubmitting && <LoaderCircle className="h-4 w-4 animate-spin" />}
+              {isSubmitting ? "Please wait..." : isRegistering ? "Create account" : "Sign in"}
             </button>
           </form>
 
-          <div className="mt-5 border-t border-border pt-4 text-center text-sm text-slate-500">
+          <div className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
             {isRegistering ? "Already have an account?" : "New to Nexus CRM?"}{" "}
-            <button type="button" onClick={() => setIsRegistering(value => !value)} className="font-semibold text-primary hover:underline">
-              {isRegistering ? "Sign in" : "Create workspace"}
+            <button
+              type="button"
+              onClick={() => setIsRegistering(value => !value)}
+              className="font-semibold text-primary hover:underline"
+            >
+              {isRegistering ? "Sign in" : "Create an account"}
             </button>
           </div>
         </section>
+
+        <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
+          Secure access to your sales workspace
+        </p>
       </div>
     </main>
   );
